@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Boletim UTI – Hospital Ortopédico de Ceres</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0a1628;--blue:#1a4b8c;--blue-mid:#2563b8;--sky:#3b82d8;
+  --sky-light:#dbeafe;--teal:#0d7a6e;--red:#b91c1c;--amber:#b45309;
+  --gray-100:#f1f5f9;--gray-200:#e2e8f0;--gray-300:#cbd5e1;
+  --gray-500:#64748b;--gray-600:#475569;--gray-700:#334155;
+  --gray-800:#1e293b;--white:#ffffff;
+  --shadow:0 1px 3px rgba(0,0,0,.12);--shadow-md:0 4px 12px rgba(0,0,0,.12);
+  --shadow-lg:0 10px 30px rgba(0,0,0,.15);--radius:8px;--radius-lg:12px;
+}
+html,body{font-family:'IBM Plex Sans',sans-serif;background:var(--gray-100);color:var(--gray-800);min-height:100vh;font-size:15px;line-height:1.5}
+header{background:linear-gradient(135deg,var(--navy) 0%,var(--blue) 100%);color:var(--white);padding:0 20px;position:sticky;top:0;z-index:100;box-shadow:var(--shadow-md)}
+.header-inner{max-width:860px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0}
+.header-logo{display:flex;align-items:center;gap:12px}
+.logo-icon{width:44px;height:44px;background:rgba(255,255,255,.15);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.header-title{font-size:13px;line-height:1.3}
+.header-title strong{display:block;font-size:16px;font-weight:600}
+.header-title span{opacity:.75;font-size:12px}
+.header-actions{display:flex;gap:8px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:var(--radius);border:none;cursor:pointer;font-family:inherit;font-size:13px;font-weight:500;transition:all .18s;line-height:1;white-space:nowrap}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--sky);color:var(--white)}.btn-primary:hover{background:var(--blue-mid)}
+.btn-success{background:var(--teal);color:var(--white)}.btn-success:hover{background:#0b6b60}
+.btn-ghost{background:rgba(255,255,255,.12);color:var(--white);border:1px solid rgba(255,255,255,.2)}.btn-ghost:hover{background:rgba(255,255,255,.22)}
+.btn-outline{background:var(--white);color:var(--blue);border:1.5px solid var(--blue)}.btn-outline:hover{background:var(--sky-light)}
+.btn-danger{background:var(--red);color:var(--white)}.btn-danger:hover{background:#991b1b}
+.btn-whatsapp{background:#25d366;color:var(--white)}.btn-whatsapp:hover{background:#1ebe5d}
+.btn-print{background:#475569;color:var(--white)}.btn-print:hover{background:#334155}
+.btn-sm{padding:6px 12px;font-size:12px}.btn-lg{padding:12px 24px;font-size:15px}
+main{max-width:860px;margin:0 auto;padding:24px 16px 60px;display:flex;flex-direction:column;gap:20px}
+.card{background:var(--white);border-radius:var(--radius-lg);box-shadow:var(--shadow);border:1px solid var(--gray-200);overflow:hidden}
+.card-header{background:linear-gradient(90deg,var(--navy) 0%,var(--blue) 100%);color:var(--white);padding:12px 20px;display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px;letter-spacing:.3px}
+.card-body{padding:20px}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.form-group{display:flex;flex-direction:column;gap:5px}
+.form-group.full{grid-column:1/-1}
+.form-label{font-size:12px;font-weight:600;color:var(--gray-600);text-transform:uppercase;letter-spacing:.5px}
+.form-label .req{color:var(--red);margin-left:2px}
+.form-input,.form-select,.form-textarea{width:100%;padding:9px 12px;border:1.5px solid var(--gray-300);border-radius:var(--radius);font-family:inherit;font-size:14px;color:var(--gray-800);background:var(--white);outline:none;appearance:none;-webkit-appearance:none;transition:border-color .15s,box-shadow .15s}
+.form-input:focus,.form-select:focus,.form-textarea:focus{border-color:var(--sky);box-shadow:0 0 0 3px rgba(59,130,216,.15)}
+.form-select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2364748b' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:34px;cursor:pointer}
+.form-textarea{resize:vertical;min-height:80px}
+.section-label{font-size:11px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:1px;padding-bottom:10px;border-bottom:2px solid var(--sky-light);margin-bottom:14px;display:flex;align-items:center;gap:6px}
+.radio-group{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:4px}
+.radio-item{display:flex;align-items:center;gap:8px;padding:10px 18px;border:1.5px solid var(--gray-200);border-radius:28px;cursor:pointer;transition:all .15s;user-select:none;font-size:14px;color:var(--gray-700)}
+.radio-item:hover{border-color:var(--sky);background:var(--sky-light)}
+.radio-item.selected{border-color:var(--blue);background:var(--sky-light);color:var(--blue);font-weight:600}
+.radio-dot{width:16px;height:16px;border:2px solid var(--gray-300);border-radius:50%;background:var(--white);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .15s}
+.radio-item.selected .radio-dot{border-color:var(--blue)}
+.radio-dot::after{content:'';width:7px;height:7px;background:var(--blue);border-radius:50%;display:none}
+.radio-item.selected .radio-dot::after{display:block}
+.sep{height:1px;background:var(--gray-200);margin:20px 0}
+.status-bar{background:var(--white);border:1px solid var(--gray-200);border-radius:var(--radius);padding:12px 16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.status-info{display:flex;align-items:center;gap:6px;color:var(--gray-600);font-size:13px}
+.badge{display:inline-flex;align-items:center;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:600}
+.badge-blue{background:var(--sky-light);color:var(--blue)}
+.patient-card{border:1.5px solid var(--gray-200);border-radius:var(--radius);padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;transition:border-color .15s;cursor:pointer}
+.patient-card:hover{border-color:var(--sky);background:#f8fafc}
+.patient-card.active{border-color:var(--blue);background:var(--sky-light)}
+.patient-info{flex:1;min-width:0}
+.patient-name{font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.patient-meta{font-size:12px;color:var(--gray-500);display:flex;gap:8px;flex-wrap:wrap;margin-top:2px}
+.patient-actions{display:flex;gap:6px;flex-shrink:0}
+.modal-overlay{position:fixed;inset:0;background:rgba(10,22,40,.6);backdrop-filter:blur(3px);z-index:200;display:flex;align-items:center;justify-content:center;padding:20px;animation:fadeIn .2s ease}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.modal{background:var(--white);border-radius:var(--radius-lg);box-shadow:var(--shadow-lg);width:100%;max-width:500px;overflow:hidden;max-height:90vh;display:flex;flex-direction:column}
+.modal-header{background:linear-gradient(90deg,var(--navy),var(--blue));color:white;padding:16px 20px;font-weight:600;font-size:15px;flex-shrink:0}
+.modal-body{padding:20px;overflow-y:auto;flex:1}
+.modal-footer{padding:16px 20px;display:flex;gap:10px;justify-content:flex-end;border-top:1px solid var(--gray-200);background:#f8fafc;flex-shrink:0}
+.bulletin-history{display:flex;flex-direction:column;gap:8px;max-height:280px;overflow-y:auto;padding:2px}
+.history-item{border:1.5px solid var(--gray-200);border-radius:var(--radius);padding:10px 14px;cursor:pointer;transition:all .15s;display:flex;align-items:center;justify-content:space-between}
+.history-item:hover{border-color:var(--sky);background:var(--sky-light)}
+.history-item.selected{border-color:var(--blue);background:var(--sky-light)}
+.toast-container{position:fixed;bottom:24px;right:20px;z-index:999;display:flex;flex-direction:column;gap:8px}
+.toast{background:var(--gray-800);color:var(--white);padding:12px 18px;border-radius:var(--radius);font-size:13px;box-shadow:var(--shadow-lg);display:flex;align-items:center;gap:8px;animation:slideIn .25s ease}
+.toast.success{background:var(--teal)}.toast.error{background:var(--red)}
+@keyframes slideIn{from{transform:translateX(60px);opacity:0}to{transform:translateX(0);opacity:1}}
+.input-wrap{position:relative}
+.input-wrap .form-input{padding-right:42px}
+.eye-btn{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:18px;line-height:1;padding:0;color:var(--gray-500)}
+.sync-badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;padding:3px 8px;border-radius:20px;font-weight:600}
+.sync-ok{background:#dcfce7;color:#15803d}.sync-off{background:#fef9c3;color:#854d0e}
+.tab-bar{display:flex;border-bottom:2px solid var(--gray-200);margin-bottom:16px}
+.tab{padding:8px 16px;font-size:13px;font-weight:600;cursor:pointer;color:var(--gray-500);border-bottom:2px solid transparent;margin-bottom:-2px;transition:all .15s}
+.tab.active{color:var(--blue);border-bottom-color:var(--blue)}
+.tab-panel{display:none}.tab-panel.active{display:block}
+.doc-card{border:1.5px solid var(--gray-200);border-radius:var(--radius);padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.doc-card:hover{border-color:var(--sky);background:#f8fafc}
+.field-readonly{background:var(--gray-100);color:var(--gray-600);cursor:not-allowed}
+.flex{display:flex}.gap-8{gap:8px}.items-center{align-items:center}
+.mt-8{margin-top:8px}.mt-12{margin-top:12px}.mt-16{margin-top:16px}
+.mb-16{margin-bottom:16px}.w-full{width:100%}.hidden{display:none!important}
+.text-sm{font-size:13px}.text-xs{font-size:12px}.text-muted{color:var(--gray-500)}
+@media print{
+  body>*:not(#printArea){display:none!important}
+  #printArea{display:block!important;position:fixed;inset:0;background:#fff;padding:24px 32px;font-family:'IBM Plex Sans',sans-serif;font-size:13px;color:#1e293b;z-index:9999}
+}
+@media(max-width:600px){
+  .header-title span{display:none}
+  main{padding:16px 12px 60px;gap:16px}
+  .card-body{padding:14px}
+  .form-grid{grid-template-columns:1fr}
+  .header-actions .btn span{display:none}
+  .radio-item{font-size:13px;padding:9px 14px}
+}
+</style>
+</head>
+<body>
+
+<!-- LOADING -->
+<div id="loadingScreen" style="position:fixed;inset:0;background:linear-gradient(135deg,#0a1628,#1a4b8c);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:999;color:#fff;gap:16px;">
+  <div style="font-size:52px;">🏥</div>
+  <div style="font-size:18px;font-weight:600;">Hospital Ortopédico de Ceres</div>
+  <div style="font-size:13px;opacity:.7;">Conectando ao servidor...</div>
+  <div style="width:48px;height:48px;border:4px solid rgba(255,255,255,.2);border-top-color:#fff;border-radius:50%;animation:spin .8s linear infinite;margin-top:8px;"></div>
+  <style>@keyframes spin{to{transform:rotate(360deg)}}</style>
+</div>
+
+<!-- LOGIN -->
+<div id="loginScreen" style="display:none;min-height:100vh;align-items:center;justify-content:center;background:linear-gradient(135deg,#0a1628 0%,#1a4b8c 100%);padding:20px;">
+  <div style="background:#fff;border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.3);width:100%;max-width:380px;overflow:hidden;">
+    <div style="background:linear-gradient(135deg,#0a1628,#1a4b8c);padding:32px 24px;text-align:center;">
+      <div style="font-size:48px;margin-bottom:8px;">🏥</div>
+      <div style="color:#fff;font-size:18px;font-weight:700;">Hospital Ortopédico de Ceres</div>
+      <div style="color:rgba(255,255,255,.65);font-size:13px;margin-top:4px;">Sistema de Boletim UTI</div>
+    </div>
+    <div style="padding:28px 24px;">
+      <div id="loginError" style="display:none;background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;border-radius:8px;padding:10px 14px;font-size:13px;margin-bottom:16px;">❌ Usuário ou senha incorretos.</div>
+      <div class="form-group" style="margin-bottom:16px;">
+        <label class="form-label">Usuário</label>
+        <div class="input-wrap">
+          <input class="form-input" id="loginUser" type="text" placeholder="Digite seu usuário" onkeydown="if(event.key==='Enter')doLogin()">
+          <button class="eye-btn" type="button" onclick="toggleVis('loginUser',this)">👁️</button>
+        </div>
+      </div>
+      <div class="form-group" style="margin-bottom:24px;">
+        <label class="form-label">Senha</label>
+        <div class="input-wrap">
+          <input class="form-input" id="loginPass" type="password" placeholder="Digite sua senha" onkeydown="if(event.key==='Enter')doLogin()">
+          <button class="eye-btn" type="button" onclick="toggleVis('loginPass',this)">👁️</button>
+        </div>
+      </div>
+      <button class="btn btn-primary w-full btn-lg" id="loginBtn" onclick="doLogin()" style="justify-content:center;">🔐 Entrar</button>
+    </div>
+    <div style="text-align:center;padding:0 20px 20px;color:#94a3b8;font-size:11px;">
+      <div>Acesso restrito a profissionais autorizados</div>
+      <div style="margin-top:10px;padding-top:10px;border-top:1px solid #e2e8f0;color:#64748b;">
+        Desenvolvido por<br>
+        <span style="font-weight:600;color:#1a4b8c;font-size:12px;">Dr. Eduardo Gomes Rodrigues de Morais</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- APP -->
+<header id="appHeader" style="display:none;">
+  <div class="header-inner">
+    <div class="header-logo">
+      <div class="logo-icon">🏥</div>
+      <div class="header-title">
+        <strong>Boletim Médico – UTI</strong>
+        <span>Hospital Ortopédico de Ceres · GO</span>
+      </div>
+    </div>
+    <div class="header-actions">
+      <span id="syncBadge" class="sync-badge sync-off">⏳ Conectando</span>
+      <button class="btn btn-ghost btn-sm" id="adminBtn" style="display:none;" onclick="openAdminModal()">⚙️ <span>Admin</span></button>
+      <button class="btn btn-ghost btn-sm" onclick="openCopyModal()">📋 <span>Copiar</span></button>
+      <button class="btn btn-ghost btn-sm" onclick="openHistoryModal()">📅 <span>Histórico</span></button>
+      <button class="btn btn-ghost btn-sm" onclick="newPatient()">➕ <span>Novo</span></button>
+      <button class="btn btn-ghost btn-sm" onclick="doLogout()">🚪 <span>Sair</span></button>
+    </div>
+  </div>
+</header>
+
+<main id="appMain" style="display:none;">
+  <div class="status-bar">
+    <div class="status-info">📅 <span id="currentDateDisplay"></span></div>
+    <div class="flex gap-8 items-center">
+      <span class="badge badge-blue" id="patientCountBadge">0 paciente(s)</span>
+      <button class="btn btn-primary btn-sm" onclick="generatePDF()">📄 Gerar PDF</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">🛏️ Pacientes cadastrados</div>
+    <div class="card-body">
+      <div id="patientList" style="display:flex;flex-direction:column;gap:8px;">
+        <p class="text-sm text-muted" style="text-align:center;padding:12px 0;">Carregando...</p>
+      </div>
+      <div class="mt-12">
+        <button class="btn btn-outline w-full" onclick="newPatient()">➕ Adicionar Paciente</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" id="bulletinForm" style="display:none;">
+    <div class="card-header">📋 <span id="formTitle">Boletim do Paciente</span></div>
+    <div class="card-body">
+
+      <div class="section-label">👤 Identificação do Paciente</div>
+      <div class="form-grid mb-16">
+        <div class="form-group full">
+          <label class="form-label">Nome completo <span class="req">*</span></label>
+          <input class="form-input" id="pName" type="text" placeholder="Nome do paciente" oninput="autoSave()">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Data de Nascimento</label>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <input class="form-input" id="pBirthD" type="text" maxlength="2" placeholder="DD" style="width:60px;text-align:center;padding:9px 6px;" oninput="birthInput(this,'pBirthM',2)">
+            <span style="color:var(--gray-500);font-weight:600;">/</span>
+            <input class="form-input" id="pBirthM" type="text" maxlength="2" placeholder="MM" style="width:60px;text-align:center;padding:9px 6px;" oninput="birthInput(this,'pBirthY',2)">
+            <span style="color:var(--gray-500);font-weight:600;">/</span>
+            <input class="form-input" id="pBirthY" type="text" maxlength="4" placeholder="AAAA" style="width:80px;text-align:center;padding:9px 6px;" oninput="birthInput(this,null,4)">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Data de Internação</label>
+          <input class="form-input" id="pAdmission" type="date" oninput="autoSave()">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Leito <span class="req">*</span></label>
+          <select class="form-select" id="pBed" onchange="autoSave()">
+            <option value="">Selecione...</option>
+            <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
+            <option>6</option><option>7</option><option>8</option><option>9</option><option>10</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="sep"></div>
+      <div class="section-label">📊 Estado Geral</div>
+      <div class="radio-group mb-16" id="estadoGeral">
+        <label class="radio-item" onclick="selectRadio('estadoGeral',this,'Bom')"><div class="radio-dot"></div>Bom</label>
+        <label class="radio-item" onclick="selectRadio('estadoGeral',this,'Regular')"><div class="radio-dot"></div>Regular</label>
+        <label class="radio-item" onclick="selectRadio('estadoGeral',this,'Grave')"><div class="radio-dot"></div>Grave</label>
+        <label class="radio-item" onclick="selectRadio('estadoGeral',this,'Gravíssimo')"><div class="radio-dot"></div>Gravíssimo</label>
+      </div>
+
+      <div class="sep"></div>
+      <div class="section-label">📈 Evolução</div>
+      <div class="radio-group mb-16" id="evolucao">
+        <label class="radio-item" onclick="selectRadio('evolucao',this,'Mantendo')"><div class="radio-dot"></div>Mantendo</label>
+        <label class="radio-item" onclick="selectRadio('evolucao',this,'Melhorando')"><div class="radio-dot"></div>Melhorando</label>
+        <label class="radio-item" onclick="selectRadio('evolucao',this,'Piorando')"><div class="radio-dot"></div>Piorando</label>
+      </div>
+
+      <div class="sep"></div>
+      <div class="section-label">🧠 Nível de Consciência</div>
+      <div class="radio-group mb-16" id="nivelConsciencia">
+        <label class="radio-item" onclick="selectRadio('nivelConsciencia',this,'Lúcido e orientado')"><div class="radio-dot"></div>Lúcido e orientado</label>
+        <label class="radio-item" onclick="selectRadio('nivelConsciencia',this,'Confuso')"><div class="radio-dot"></div>Confuso</label>
+        <label class="radio-item" onclick="selectRadio('nivelConsciencia',this,'Sonolento')"><div class="radio-dot"></div>Sonolento</label>
+        <label class="radio-item" onclick="selectRadio('nivelConsciencia',this,'Comatoso')"><div class="radio-dot"></div>Comatoso</label>
+        <label class="radio-item" onclick="selectRadio('nivelConsciencia',this,'Sedado')"><div class="radio-dot"></div>Sedado</label>
+      </div>
+
+      <div class="sep"></div>
+      <div class="section-label">🫁 Ventilação</div>
+      <div class="radio-group mb-16" id="ventilacao">
+        <label class="radio-item" onclick="selectRadio('ventilacao',this,'Sem oxigenioterapia')"><div class="radio-dot"></div>Sem oxigenioterapia</label>
+        <label class="radio-item" onclick="selectRadio('ventilacao',this,'Oxigênio por cateter nasal')"><div class="radio-dot"></div>Oxigênio por cateter nasal</label>
+        <label class="radio-item" onclick="selectRadio('ventilacao',this,'Oxigênio por máscara')"><div class="radio-dot"></div>Oxigênio por máscara</label>
+        <label class="radio-item" onclick="selectRadio('ventilacao',this,'Ventilação mecânica por tubo')"><div class="radio-dot"></div>Ventilação mecânica por tubo</label>
+        <label class="radio-item" onclick="selectRadio('ventilacao',this,'Ventilação mecânica por traqueostomia')"><div class="radio-dot"></div>Ventilação mecânica por traqueostomia</label>
+      </div>
+
+      <div class="sep"></div>
+      <div class="section-label">🍽️ Alimentação</div>
+      <div class="radio-group mb-16" id="alimentacao">
+        <label class="radio-item" onclick="selectRadio('alimentacao',this,'Via oral')"><div class="radio-dot"></div>Via oral</label>
+        <label class="radio-item" onclick="selectRadio('alimentacao',this,'Sonda nasoenteral')"><div class="radio-dot"></div>Sonda nasoenteral</label>
+        <label class="radio-item" onclick="selectRadio('alimentacao',this,'Parenteral')"><div class="radio-dot"></div>Parenteral</label>
+        <label class="radio-item" onclick="selectRadio('alimentacao',this,'Jejum')"><div class="radio-dot"></div>Jejum</label>
+      </div>
+
+      <div class="sep"></div>
+      <div class="section-label">🌡️ Febre</div>
+      <div class="radio-group mb-16" id="febre">
+        <label class="radio-item" onclick="selectRadio('febre',this,'Não')"><div class="radio-dot"></div>Não</label>
+        <label class="radio-item" onclick="selectRadio('febre',this,'Sim')"><div class="radio-dot"></div>Sim</label>
+      </div>
+
+      <div class="sep"></div>
+      <div class="section-label">💓 Pressão Arterial</div>
+      <div class="radio-group mb-16" id="pressaoArterial">
+        <label class="radio-item" onclick="selectRadio('pressaoArterial',this,'Normal')"><div class="radio-dot"></div>Normal</label>
+        <label class="radio-item" onclick="selectRadio('pressaoArterial',this,'Alta')"><div class="radio-dot"></div>Alta</label>
+        <label class="radio-item" onclick="selectRadio('pressaoArterial',this,'Baixa')"><div class="radio-dot"></div>Baixa</label>
+      </div>
+
+      <div class="sep"></div>
+      <div class="section-label">🔬 Hemodiálise</div>
+      <div class="radio-group mb-16" id="hemodialise">
+        <label class="radio-item" onclick="selectRadio('hemodialise',this,'Não')"><div class="radio-dot"></div>Não</label>
+        <label class="radio-item" onclick="selectRadio('hemodialise',this,'Sim')"><div class="radio-dot"></div>Sim</label>
+      </div>
+
+      <div class="sep"></div>
+      <div class="section-label">📝 Observações</div>
+      <div class="form-group mb-16">
+        <textarea class="form-textarea" id="vObs" rows="4" placeholder="Informações adicionais, condutas, medicações em uso..." oninput="autoSave()"></textarea>
+      </div>
+
+      <div class="sep"></div>
+      <div class="section-label">✍️ Responsável pelo Boletim</div>
+      <div class="form-grid mb-16">
+        <div class="form-group">
+          <label class="form-label">Nome do Médico</label>
+          <input class="form-input field-readonly" id="sigName" type="text" placeholder="Preenchido automaticamente" readonly>
+        </div>
+        <div class="form-group">
+          <label class="form-label">CRM-GO</label>
+          <input class="form-input field-readonly" id="sigCRM" type="text" placeholder="Preenchido automaticamente" readonly>
+        </div>
+      </div>
+
+      <div class="flex gap-8" style="flex-wrap:wrap;">
+        <button class="btn btn-success btn-lg" onclick="generatePDF()">📄 Gerar Boletim PDF</button>
+        <button class="btn btn-outline"        onclick="saveBulletin()">💾 Salvar</button>
+        <button class="btn btn-outline"        onclick="openCopyModal()">📋 Copiar de outro dia</button>
+        <button class="btn btn-whatsapp btn-lg" onclick="sendWhatsApp()">📲 Enviar via WhatsApp</button>
+        <button class="btn btn-print btn-lg"   onclick="printBulletin()">🖨️ Imprimir</button>
+      </div>
+
+      <div id="backBanner" style="display:none;margin-top:16px;background:#e7f9f0;border:1.5px solid #25d366;border-radius:10px;padding:14px 18px;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span style="font-size:22px;">📱</span>
+          <div>
+            <div style="font-weight:600;font-size:14px;color:#1a5c38;">Boletim enviado pelo WhatsApp!</div>
+            <div style="font-size:12px;color:#2d7a50;margin-top:2px;">Clique para voltar ao sistema.</div>
+          </div>
+        </div>
+        <button class="btn btn-outline" style="border-color:#25d366;color:#1a5c38;" onclick="hideBanner()">↩️ Voltar ao App</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div id="printArea" style="display:none;"></div>
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- ADMIN MODAL -->
+<div class="modal-overlay hidden" id="adminModal">
+  <div class="modal" style="max-width:560px;">
+    <div class="modal-header">⚙️ Painel do Administrador</div>
+    <div class="modal-body">
+      <!-- TABS -->
+      <div class="tab-bar">
+        <div class="tab active" onclick="switchTab('tabUsers',this)">👥 Usuários</div>
+        <div class="tab" onclick="switchTab('tabDoctors',this)">👨‍⚕️ Médicos</div>
+      </div>
+
+      <!-- TAB USUÁRIOS -->
+      <div class="tab-panel active" id="tabUsers">
+        <div class="section-label" style="margin-bottom:12px;">➕ Novo Usuário</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:8px;">
+          <div class="form-group">
+            <label class="form-label">Usuário</label>
+            <input class="form-input" id="newUser" type="text" placeholder="Nome de usuário">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Senha</label>
+            <div class="input-wrap">
+              <input class="form-input" id="newPass" type="password" placeholder="Senha">
+              <button class="eye-btn" type="button" onclick="toggleVis('newPass',this)">👁️</button>
+            </div>
+          </div>
+        </div>
+        <div id="adminError" style="display:none;background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;border-radius:8px;padding:8px 12px;font-size:13px;margin-bottom:8px;"></div>
+        <button class="btn btn-primary w-full" onclick="addUser()" style="justify-content:center;margin-bottom:20px;">➕ Adicionar Usuário</button>
+        <div class="section-label" style="margin-bottom:12px;">👥 Usuários Cadastrados</div>
+        <div id="userList" style="display:flex;flex-direction:column;gap:8px;max-height:220px;overflow-y:auto;"></div>
+      </div>
+
+      <!-- TAB MÉDICOS -->
+      <div class="tab-panel" id="tabDoctors">
+        <div class="section-label" style="margin-bottom:12px;">➕ Cadastrar Médico</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:8px;">
+          <div class="form-group">
+            <label class="form-label">Usuário vinculado</label>
+            <select class="form-select" id="docUser">
+              <option value="">Selecione o usuário...</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Nome completo</label>
+            <input class="form-input" id="docName" type="text" placeholder="Dr(a). Nome Completo">
+          </div>
+        </div>
+        <div class="form-group" style="margin-bottom:8px;">
+          <label class="form-label">CRM-GO</label>
+          <input class="form-input" id="docCRM" type="text" placeholder="Ex: CRM/GO 12345">
+        </div>
+        <div id="docError" style="display:none;background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;border-radius:8px;padding:8px 12px;font-size:13px;margin-bottom:8px;"></div>
+        <button class="btn btn-primary w-full" onclick="saveDoctor()" style="justify-content:center;margin-bottom:20px;">💾 Salvar Médico</button>
+        <div class="section-label" style="margin-bottom:12px;">👨‍⚕️ Médicos Cadastrados</div>
+        <div id="doctorList" style="display:flex;flex-direction:column;gap:8px;max-height:220px;overflow-y:auto;"></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeAdminModal()">Fechar</button>
+    </div>
+  </div>
+</div>
+
+<!-- COPY MODAL -->
+<div class="modal-overlay hidden" id="copyModal">
+  <div class="modal">
+    <div class="modal-header">📋 Copiar Boletim de Outro Dia</div>
+    <div class="modal-body">
+      <p class="text-sm text-muted" style="margin-bottom:12px;">Selecione um boletim anterior para copiar:</p>
+      <div class="bulletin-history" id="copyHistoryList"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeCopyModal()">Cancelar</button>
+      <button class="btn btn-primary" onclick="doCopy()">📋 Copiar Selecionado</button>
+    </div>
+  </div>
+</div>
+
+<!-- HISTORY MODAL -->
+<div class="modal-overlay hidden" id="historyModal">
+  <div class="modal" style="max-width:520px;">
+    <div class="modal-header">📅 Histórico de Boletins</div>
+    <div class="modal-body">
+      <div class="bulletin-history" id="historyListContainer"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeHistoryModal()">Fechar</button>
+    </div>
+  </div>
+</div>
+
+<!-- TROCA DE SENHA NO PRIMEIRO ACESSO -->
+<div id="changePassScreen" style="display:none;position:fixed;inset:0;background:linear-gradient(135deg,#0a1628 0%,#1a4b8c 100%);z-index:500;align-items:center;justify-content:center;padding:20px;">
+  <div style="background:#fff;border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.3);width:100%;max-width:400px;overflow:hidden;">
+    <div style="background:linear-gradient(135deg,#0a1628,#1a4b8c);padding:28px 24px;text-align:center;">
+      <div style="font-size:42px;margin-bottom:8px;">🔑</div>
+      <div style="color:#fff;font-size:17px;font-weight:700;">Primeiro Acesso</div>
+      <div style="color:rgba(255,255,255,.7);font-size:13px;margin-top:4px;">Por segurança, crie uma nova senha para continuar.</div>
+    </div>
+    <div style="padding:28px 24px;">
+      <div id="changePassError" style="display:none;background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;border-radius:8px;padding:10px 14px;font-size:13px;margin-bottom:16px;"></div>
+      <div id="changePassSuccess" style="display:none;background:#f0fdf4;border:1px solid #86efac;color:#15803d;border-radius:8px;padding:10px 14px;font-size:13px;margin-bottom:16px;"></div>
+
+      <div class="form-group" style="margin-bottom:14px;">
+        <label class="form-label">Nova senha</label>
+        <div class="input-wrap">
+          <input class="form-input" id="newPass1" type="password" placeholder="Digite sua nova senha" onkeydown="if(event.key==='Enter')doChangePass()">
+          <button class="eye-btn" type="button" onclick="toggleVis('newPass1',this)">👁️</button>
+        </div>
+        <div style="font-size:11px;color:var(--gray-500);margin-top:4px;">Mínimo de 6 caracteres</div>
+      </div>
+      <div class="form-group" style="margin-bottom:24px;">
+        <label class="form-label">Confirmar nova senha</label>
+        <div class="input-wrap">
+          <input class="form-input" id="newPass2" type="password" placeholder="Confirme sua nova senha" onkeydown="if(event.key==='Enter')doChangePass()">
+          <button class="eye-btn" type="button" onclick="toggleVis('newPass2',this)">👁️</button>
+        </div>
+      </div>
+      <button class="btn btn-primary w-full btn-lg" onclick="doChangePass()" style="justify-content:center;">✅ Salvar nova senha e entrar</button>
+    </div>
+    <div style="text-align:center;padding:0 20px 16px;color:#94a3b8;font-size:11px;">
+      Desenvolvido por<br>
+      <span style="font-weight:600;color:#1a4b8c;font-size:12px;">Dr. Eduardo Gomes Rodrigues de Morais</span>
+    </div>
+  </div>
+</div>
+
+<!-- FIREBASE -->
+<script type="module">
+import { initializeApp }                         from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getFirestore, collection, doc, getDocs,
+         setDoc, deleteDoc, onSnapshot }         from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey:"AIzaSyAkN6txhJI47umc9JrI8BIntUwi9UYD8_g",
+  authDomain:"boletim-1bbd5.firebaseapp.com",
+  projectId:"boletim-1bbd5",
+  storageBucket:"boletim-1bbd5.firebasestorage.app",
+  messagingSenderId:"179154838774",
+  appId:"1:179154838774:web:9a64af8ff278325ad6f8d7"
+};
+const app = initializeApp(firebaseConfig);
+const db  = getFirestore(app);
+
+const colUsers    = () => collection(db,'users');
+const colPatients = () => collection(db,'patients');
+const colBulletins= () => collection(db,'bulletins');
+const colDoctors  = () => collection(db,'doctors');
+const docRef      = (col,id) => doc(db,col,id);
+
+let patients=[], bulletins=[], USERS={}, doctors={};
+let currentPatientId=null, selectedCopyId=null, currentUser='';
+const radios={};
+const RADIO_IDS=['estadoGeral','evolucao','nivelConsciencia','ventilacao','alimentacao','febre','pressaoArterial','hemodialise'];
+
+// ── INIT
+async function init(){
+  try{
+    const uSnap=await getDocs(colUsers());
+    if(uSnap.empty){
+      await setDoc(docRef('users','admin'),  {password:'1234',   role:'admin'});
+      await setDoc(docRef('users','medico'), {password:'uti2025',role:'user'});
+      USERS={admin:{password:'1234',role:'admin'},medico:{password:'uti2025',role:'user'}};
+    } else { uSnap.forEach(d=>{USERS[d.id]=d.data();}); }
+
+    // carregar médicos
+    const dSnap=await getDocs(colDoctors());
+    dSnap.forEach(d=>{doctors[d.id]=d.data();});
+
+    onSnapshot(colPatients(), snap=>{patients=snap.docs.map(d=>({id:d.id,...d.data()}));renderPatientList();});
+    onSnapshot(colBulletins(),snap=>{bulletins=snap.docs.map(d=>({id:d.id,...d.data()}));});
+    setSyncBadge(true);
+  } catch(e){console.error(e);setSyncBadge(false);showToast('⚠️ Erro ao conectar com o servidor.','error');}
+
+  document.getElementById('loadingScreen').style.display='none';
+  if(sessionStorage.getItem('hoc_logged')==='1') showApp(sessionStorage.getItem('hoc_user')||'');
+  else if(sessionStorage.getItem('hoc_pending_change')==='1') showChangePass(sessionStorage.getItem('hoc_user')||'');
+  else showLogin();
+  document.getElementById('currentDateDisplay').textContent=formatDate(new Date());
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeCopyModal();closeHistoryModal();closeAdminModal();}});
+}
+init();
+
+function setSyncBadge(ok){
+  const b=document.getElementById('syncBadge');if(!b)return;
+  b.className='sync-badge '+(ok?'sync-ok':'sync-off');
+  b.textContent=ok?'🟢 Online':'🔴 Offline';
+}
+function showLogin(){document.getElementById('loginScreen').style.display='flex';}
+function showChangePass(u){
+  document.getElementById('loginScreen').style.display='none';
+  document.getElementById('changePassScreen').style.display='flex';
+  sessionStorage.setItem('hoc_pending_change','1');
+  sessionStorage.setItem('hoc_user',u);
+}
+function showApp(u){
+  currentUser=u;
+  document.getElementById('loginScreen').style.display='none';
+  document.getElementById('appHeader').style.display='';
+  document.getElementById('appMain').style.display='';
+  const adminBtn=document.getElementById('adminBtn');
+  if(adminBtn) adminBtn.style.display=(USERS[u]&&USERS[u].role==='admin')?'':'none';
+  // preencher nome/CRM automaticamente
+  const doc=doctors[u];
+  setVal('sigName', doc?doc.name:'');
+  setVal('sigCRM',  doc?doc.crm:'');
+  renderPatientList();
+}
+
+// ── LOGIN
+window.toggleVis=function(inputId,btn){
+  const el=document.getElementById(inputId);
+  const show=el.getAttribute('data-show')==='1';
+  el.setAttribute('type',show?'password':'text');
+  el.setAttribute('data-show',show?'0':'1');
+  btn.textContent=show?'👁️':'🙈';
+};
+window.doLogin=function(){
+  const u=document.getElementById('loginUser').value.trim();
+  const p=document.getElementById('loginPass').value;
+  if(!USERS[u]||USERS[u].password!==p){
+    document.getElementById('loginError').style.display='block';
+    document.getElementById('loginPass').value='';return;
+  }
+  document.getElementById('loginError').style.display='none';
+  sessionStorage.setItem('hoc_user',u);
+  // verificar se é primeiro acesso (flag firstAccess no Firestore)
+  if(USERS[u].firstAccess===true){
+    showChangePass(u);
+  } else {
+    sessionStorage.setItem('hoc_logged','1');
+    showApp(u);
+  }
+};
+
+window.doChangePass=async function(){
+  const u=sessionStorage.getItem('hoc_user');
+  const p1=document.getElementById('newPass1').value;
+  const p2=document.getElementById('newPass2').value;
+  const errEl=document.getElementById('changePassError');
+  const okEl =document.getElementById('changePassSuccess');
+  errEl.style.display='none'; okEl.style.display='none';
+  if(p1.length<6){errEl.style.display='block';errEl.textContent='A senha deve ter no mínimo 6 caracteres.';return;}
+  if(p1!==p2){errEl.style.display='block';errEl.textContent='As senhas não coincidem.';return;}
+  try{
+    USERS[u].password=p1;
+    USERS[u].firstAccess=false;
+    await setDoc(docRef('users',u),USERS[u]);
+    okEl.style.display='block';okEl.textContent='✅ Senha alterada com sucesso! Entrando...';
+    setTimeout(()=>{
+      sessionStorage.removeItem('hoc_pending_change');
+      sessionStorage.setItem('hoc_logged','1');
+      document.getElementById('changePassScreen').style.display='none';
+      showApp(u);
+    },1200);
+  } catch(e){errEl.style.display='block';errEl.textContent='Erro ao salvar. Tente novamente.';}
+};
+
+window.doLogout=function(){sessionStorage.clear();location.reload();};
+
+// ── HELPERS
+function formatDate(d){return d.toLocaleDateString('pt-BR',{weekday:'long',year:'numeric',month:'long',day:'numeric'});}
+function formatDateShort(s){return new Date(s+'T12:00:00').toLocaleDateString('pt-BR');}
+function today(){return new Date().toISOString().slice(0,10);}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
+function val(id){const e=document.getElementById(id);return e?e.value:'';}
+function setVal(id,v){const e=document.getElementById(id);if(e)e.value=v||'';}
+function showToast(msg,type=''){
+  const el=document.createElement('div');
+  el.className=`toast ${type}`;el.textContent=msg;
+  document.getElementById('toastContainer').appendChild(el);
+  setTimeout(()=>el.remove(),3200);
+}
+
+// ── BIRTH
+window.birthInput=function(el,nextId,maxLen){
+  el.value=el.value.replace(/\D/g,'');
+  if(el.value.length>=maxLen&&nextId)document.getElementById(nextId).focus();
+  autoSave();
+};
+function getBirthValue(){
+  const d=val('pBirthD').padStart(2,'0'),m=val('pBirthM').padStart(2,'0'),y=val('pBirthY');
+  return(d&&m&&y&&y.length===4)?`${y}-${m}-${d}`:'';
+}
+function setBirthValue(iso){
+  if(!iso){setVal('pBirthD','');setVal('pBirthM','');setVal('pBirthY','');return;}
+  const[y,m,d]=iso.split('-');setVal('pBirthD',d||'');setVal('pBirthM',m||'');setVal('pBirthY',y||'');
+}
+
+// ── PATIENTS
+function renderPatientList(){
+  const list=document.getElementById('patientList');if(!list)return;
+  document.getElementById('patientCountBadge').textContent=patients.length+' paciente(s)';
+  if(!patients.length){list.innerHTML='<p class="text-sm text-muted" style="text-align:center;padding:12px 0;">Nenhum paciente. Clique em <strong>Novo</strong> para começar.</p>';return;}
+  list.innerHTML=patients.map(p=>`
+    <div class="patient-card ${p.id===currentPatientId?'active':''}" onclick="loadPatient('${p.id}')">
+      <div class="patient-info">
+        <div class="patient-name">${p.name||'(sem nome)'}</div>
+        <div class="patient-meta">${p.bed?`<span>🛏️ Leito ${p.bed}</span>`:''}${p.admission?`<span>📅 ${formatDateShort(p.admission)}</span>`:''}</div>
+      </div>
+      <div class="patient-actions" onclick="event.stopPropagation()">
+        <button class="btn btn-outline btn-sm" onclick="loadPatient('${p.id}')">Abrir</button>
+        <button class="btn btn-danger btn-sm" onclick="removePatient('${p.id}')">✕</button>
+      </div>
+    </div>`).join('');
+}
+window.newPatient=async function(){
+  const pid=uid();
+  await setDoc(docRef('patients',pid),{name:'',bed:'',admission:today(),birth:''});
+  loadPatient(pid);
+};
+window.loadPatient=function(pid){
+  currentPatientId=pid;
+  const p=patients.find(x=>x.id===pid);if(!p)return;
+  document.getElementById('bulletinForm').style.display='block';
+  document.getElementById('formTitle').textContent=p.name||'Novo Paciente';
+  const todayB=bulletins.find(b=>b.patientId===pid&&b.date===today());
+  fillForm(p,todayB||null);
+  renderPatientList();
+  document.getElementById('bulletinForm').scrollIntoView({behavior:'smooth',block:'start'});
+};
+window.removePatient=async function(pid){
+  if(!confirm('Remover este paciente e todos os seus boletins?'))return;
+  await deleteDoc(docRef('patients',pid));
+  for(const b of bulletins.filter(b=>b.patientId===pid)) await deleteDoc(docRef('bulletins',b.id));
+  if(currentPatientId===pid){currentPatientId=null;document.getElementById('bulletinForm').style.display='none';}
+};
+
+// ── FORM
+function fillForm(patient,bulletin){
+  setVal('pName',patient.name);setBirthValue(patient.birth);
+  setVal('pAdmission',patient.admission);setVal('pBed',patient.bed);
+  RADIO_IDS.forEach(id=>{document.querySelectorAll(`#${id} .radio-item`).forEach(i=>i.classList.remove('selected'));delete radios[id];});
+  setVal('vObs','');
+  // nome/CRM sempre do médico logado
+  const docInfo=doctors[currentUser];
+  setVal('sigName',docInfo?docInfo.name:'');
+  setVal('sigCRM', docInfo?docInfo.crm:'');
+  if(!bulletin)return;
+  const d=bulletin.data||{};
+  setVal('vObs',d.vObs||'');
+  RADIO_IDS.forEach(id=>{if(d[id])setRadioByValue(id,d[id]);});
+}
+function setRadioByValue(gid,value){
+  document.querySelectorAll(`#${gid} .radio-item`).forEach(item=>{
+    const txt=Array.from(item.childNodes).filter(n=>n.nodeType===3).map(n=>n.textContent.trim()).join('').trim();
+    if(txt===value){item.classList.add('selected');radios[gid]=value;}
+    else item.classList.remove('selected');
+  });
+}
+window.selectRadio=function(gid,el,value){
+  document.querySelectorAll(`#${gid} .radio-item`).forEach(i=>i.classList.remove('selected'));
+  el.classList.add('selected');radios[gid]=value;
+};
+function readForm(){
+  const obj={vObs:val('vObs'),sigName:val('sigName'),sigCRM:val('sigCRM')};
+  RADIO_IDS.forEach(id=>{obj[id]=radios[id]||'';});return obj;
+}
+
+// ── SAVE
+function autoSave(){
+  if(!currentPatientId)return;
+  const p=patients.find(x=>x.id===currentPatientId);if(!p)return;
+  p.name=val('pName');p.birth=getBirthValue();p.admission=val('pAdmission');p.bed=val('pBed');
+  setDoc(docRef('patients',currentPatientId),{name:p.name,birth:p.birth,admission:p.admission,bed:p.bed});
+  document.getElementById('formTitle').textContent=p.name||'Novo Paciente';
+}
+window.saveBulletin=async function(){
+  if(!currentPatientId){showToast('Selecione um paciente.','error');return;}
+  const p=patients.find(x=>x.id===currentPatientId);
+  p.name=val('pName');p.birth=getBirthValue();p.admission=val('pAdmission');p.bed=val('pBed');
+  await setDoc(docRef('patients',currentPatientId),{name:p.name,birth:p.birth,admission:p.admission,bed:p.bed});
+  const existing=bulletins.find(b=>b.patientId===currentPatientId&&b.date===today());
+  const bid=existing?existing.id:uid();
+  await setDoc(docRef('bulletins',bid),{patientId:currentPatientId,date:today(),data:readForm()});
+  showToast('✅ Boletim salvo e sincronizado!','success');
+};
+
+// ── ADMIN TABS
+window.switchTab=function(tabId,tabEl){
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById(tabId).classList.add('active');
+  tabEl.classList.add('active');
+  if(tabId==='tabDoctors')populateDocUserSelect();
+};
+window.openAdminModal=function(){renderUserList();document.getElementById('adminModal').classList.remove('hidden');};
+window.closeAdminModal=function(){document.getElementById('adminModal').classList.add('hidden');};
+
+// ── USERS
+function renderUserList(){
+  document.getElementById('userList').innerHTML=Object.keys(USERS).map(u=>`
+    <div class="doc-card">
+      <div>
+        <div style="font-weight:600;font-size:14px;">👤 ${u}</div>
+        <div style="font-size:12px;color:var(--gray-500);">${USERS[u].role==='admin'?'🔑 Administrador':'Usuário padrão'}</div>
+      </div>
+      <div style="display:flex;gap:6px;">
+        <button class="btn btn-outline btn-sm" onclick="promptChangePass('${u}')">🔑 Alterar senha</button>
+        ${u!=='admin'?`<button class="btn btn-danger btn-sm" onclick="removeUser('${u}')">✕</button>`:''}
+      </div>
+    </div>`).join('');
+}
+window.addUser=async function(){
+  const u=document.getElementById('newUser').value.trim();
+  const p=document.getElementById('newPass').value;
+  const errEl=document.getElementById('adminError');
+  if(!u){errEl.style.display='block';errEl.textContent='Informe o nome de usuário.';return;}
+  if(!p){errEl.style.display='block';errEl.textContent='Informe a senha.';return;}
+  if(USERS[u]){errEl.style.display='block';errEl.textContent='Usuário já existe.';return;}
+  errEl.style.display='none';
+  await setDoc(docRef('users',u),{password:p,role:'user',firstAccess:true});
+  USERS[u]={password:p,role:'user',firstAccess:true};
+  document.getElementById('newUser').value='';document.getElementById('newPass').value='';
+  renderUserList();showToast(`✅ Usuário "${u}" criado!`,'success');
+};
+window.removeUser=async function(u){
+  if(!confirm(`Remover o usuário "${u}"?`))return;
+  await deleteDoc(docRef('users',u));delete USERS[u];
+  renderUserList();showToast(`🗑️ Usuário "${u}" removido.`,'success');
+};
+window.promptChangePass=async function(u){
+  const nova=prompt(`Nova senha para "${u}":`);if(!nova)return;
+  USERS[u].password=nova;await setDoc(docRef('users',u),USERS[u]);
+  renderUserList();showToast(`🔑 Senha de "${u}" alterada!`,'success');
+};
+
+// ── DOCTORS
+function populateDocUserSelect(){
+  const sel=document.getElementById('docUser');
+  sel.innerHTML='<option value="">Selecione o usuário...</option>'+
+    Object.keys(USERS).map(u=>`<option value="${u}" ${doctors[u]?'style="color:var(--teal)"':''}>${u}${doctors[u]?' ✓':''}</option>`).join('');
+  // ao selecionar, pré-preencher se já cadastrado
+  sel.onchange=function(){
+    const d=doctors[this.value];
+    setVal('docName',d?d.name:'');setVal('docCRM',d?d.crm:'');
+  };
+}
+function renderDoctorList(){
+  const el=document.getElementById('doctorList');
+  const entries=Object.entries(doctors);
+  if(!entries.length){el.innerHTML='<p class="text-sm text-muted" style="text-align:center;padding:12px 0;">Nenhum médico cadastrado.</p>';return;}
+  el.innerHTML=entries.map(([u,d])=>`
+    <div class="doc-card">
+      <div>
+        <div style="font-weight:600;font-size:14px;">👨‍⚕️ ${d.name}</div>
+        <div style="font-size:12px;color:var(--gray-500);">🔗 Usuário: <strong>${u}</strong> &nbsp;·&nbsp; ${d.crm}</div>
+      </div>
+      <button class="btn btn-danger btn-sm" onclick="removeDoctor('${u}')">✕</button>
+    </div>`).join('');
+}
+window.saveDoctor=async function(){
+  const u=val('docUser'),name=val('docName').trim(),crm=val('docCRM').trim();
+  const errEl=document.getElementById('docError');
+  if(!u){errEl.style.display='block';errEl.textContent='Selecione o usuário.';return;}
+  if(!name){errEl.style.display='block';errEl.textContent='Informe o nome do médico.';return;}
+  if(!crm){errEl.style.display='block';errEl.textContent='Informe o CRM-GO.';return;}
+  errEl.style.display='none';
+  await setDoc(docRef('doctors',u),{name,crm});
+  doctors[u]={name,crm};
+  setVal('docUser','');setVal('docName','');setVal('docCRM','');
+  renderDoctorList();populateDocUserSelect();
+  showToast(`✅ Médico "${name}" vinculado ao usuário "${u}"!`,'success');
+  // se o médico logado foi atualizado, reflectir no form
+  if(u===currentUser){setVal('sigName',name);setVal('sigCRM',crm);}
+};
+window.removeDoctor=async function(u){
+  if(!confirm(`Remover o médico vinculado ao usuário "${u}"?`))return;
+  await deleteDoc(docRef('doctors',u));delete doctors[u];
+  renderDoctorList();populateDocUserSelect();
+  showToast('🗑️ Médico removido.','success');
+};
+// renderizar lista ao abrir aba
+const origSwitch=window.switchTab;
+window.switchTab=function(tabId,tabEl){
+  origSwitch(tabId,tabEl);
+  if(tabId==='tabDoctors')renderDoctorList();
+};
+
+// ── COPY
+window.openCopyModal=function(){
+  if(!currentPatientId){showToast('Abra um paciente primeiro.','error');return;}
+  selectedCopyId=null;
+  const list=bulletins.filter(b=>b.patientId===currentPatientId&&b.date!==today()).sort((a,b)=>b.date.localeCompare(a.date));
+  const el=document.getElementById('copyHistoryList');
+  el.innerHTML=list.length?list.map(b=>`
+    <div class="history-item" onclick="selectCopy('${b.id}',this)">
+      <div><strong class="text-sm">📅 ${formatDateShort(b.date)}</strong>
+      <div class="text-xs text-muted" style="margin-top:3px;">${b.data.estadoGeral||'—'} · ${b.data.evolucao||'—'}</div></div>
+      <span class="badge badge-blue">Selecionar</span>
+    </div>`).join('')
+  :'<p class="text-sm text-muted" style="text-align:center;padding:16px 0;">Nenhum boletim anterior.</p>';
+  document.getElementById('copyModal').classList.remove('hidden');
+};
+window.closeCopyModal=function(){document.getElementById('copyModal').classList.add('hidden');};
+window.selectCopy=function(id,el){
+  selectedCopyId=id;
+  document.querySelectorAll('#copyHistoryList .history-item').forEach(i=>i.classList.remove('selected'));
+  el.classList.add('selected');
+};
+window.doCopy=function(){
+  if(!selectedCopyId){showToast('Selecione um boletim.','error');return;}
+  const src=bulletins.find(b=>b.id===selectedCopyId);if(!src)return;
+  const p=patients.find(x=>x.id===currentPatientId);
+  fillForm(p,{data:{...src.data}});
+  closeCopyModal();showToast('📋 Dados copiados! Revise e salve.','success');
+};
+
+// ── HISTORY
+window.openHistoryModal=function(){
+  const el=document.getElementById('historyListContainer');
+  if(!bulletins.length){el.innerHTML='<p class="text-sm text-muted" style="text-align:center;padding:16px 0;">Nenhum boletim salvo.</p>';}
+  else{
+    el.innerHTML=[...bulletins].sort((a,b)=>b.date.localeCompare(a.date)).map(b=>{
+      const p=patients.find(x=>x.id===b.patientId);
+      return`<div class="history-item" onclick="loadHistoryBulletin('${b.id}')">
+        <div><strong class="text-sm">${p?p.name:'(removido)'}</strong>
+        <div class="text-xs text-muted" style="margin-top:2px;">📅 ${formatDateShort(b.date)} · Leito ${p?p.bed:'—'}</div></div>
+        <span class="badge badge-blue">${b.data.estadoGeral||'—'}</span>
+      </div>`;
+    }).join('');
+  }
+  document.getElementById('historyModal').classList.remove('hidden');
+};
+window.closeHistoryModal=function(){document.getElementById('historyModal').classList.add('hidden');};
+window.loadHistoryBulletin=function(bid){
+  const b=bulletins.find(x=>x.id===bid);if(!b)return;
+  const p=patients.find(x=>x.id===b.patientId);
+  if(!p){showToast('Paciente não encontrado.','error');return;}
+  closeHistoryModal();currentPatientId=p.id;
+  document.getElementById('bulletinForm').style.display='block';
+  document.getElementById('formTitle').textContent=p.name||'Paciente';
+  fillForm(p,b);renderPatientList();
+  document.getElementById('bulletinForm').scrollIntoView({behavior:'smooth',block:'start'});
+  showToast(`📅 Boletim de ${formatDateShort(b.date)} carregado.`,'success');
+};
+
+// ── WHATSAPP
+window.sendWhatsApp=function(){
+  if(!currentPatientId){showToast('Selecione um paciente.','error');return;}
+  const p=patients.find(x=>x.id===currentPatientId);
+  if(!p||!p.name){showToast('Informe o nome do paciente.','error');return;}
+  saveBulletin();const d=readForm();
+  const idade=p.birth?`${Math.floor((Date.now()-new Date(p.birth).getTime())/3.154e10)} anos`:'';
+  const lines=[
+    `🏥 *BOLETIM MÉDICO – UTI*`,`_Hospital Ortopédico de Ceres_`,`📅 ${new Date().toLocaleString('pt-BR')}`,``,
+    `👤 *Paciente:* ${p.name}${idade?' ('+idade+')':''}`,
+    p.bed?`🛏️ *Leito:* ${p.bed}`:null,p.admission?`📆 *Internação:* ${formatDateShort(p.admission)}`:null,``,
+    `📊 *Estado Geral:* ${d.estadoGeral||'—'}`,`📈 *Evolução:* ${d.evolucao||'—'}`,
+    `🧠 *Consciência:* ${d.nivelConsciencia||'—'}`,`💓 *Pressão Arterial:* ${d.pressaoArterial||'—'}`,
+    `🌡️ *Febre:* ${d.febre||'—'}`,`🫁 *Ventilação:* ${d.ventilacao||'—'}`,
+    `🍽️ *Alimentação:* ${d.alimentacao||'—'}`,`🔬 *Hemodiálise:* ${d.hemodialise||'—'}`,
+    d.vObs?`\n📝 *Observações:* ${d.vObs}`:null,``,
+    d.sigName?`👨‍⚕️ *Médico:* ${d.sigName}${d.sigCRM?' | '+d.sigCRM:''}`:null,
+    `\n_Documento confidencial – uso exclusivo da equipe médica._`,
+  ].filter(x=>x!==null).join('\n');
+  window.open(`https://wa.me/?text=${encodeURIComponent(lines)}`,'_blank');
+  const banner=document.getElementById('backBanner');
+  banner.style.display='flex';banner.scrollIntoView({behavior:'smooth',block:'nearest'});
+};
+window.hideBanner=function(){document.getElementById('backBanner').style.display='none';showToast('✅ Bem-vindo de volta!','success');};
+
+// ── PRINT
+window.printBulletin=function(){
+  if(!currentPatientId){showToast('Selecione um paciente.','error');return;}
+  const p=patients.find(x=>x.id===currentPatientId);if(!p||!p.name){showToast('Informe o nome.','error');return;}
+  saveBulletin();const d=readForm();
+  const idade=p.birth?`${Math.floor((Date.now()-new Date(p.birth).getTime())/3.154e10)} anos`:'';
+  const agora=new Date().toLocaleString('pt-BR');
+  const row=(icon,label,value,color)=>value?`<tr><td style="padding:7px 10px;font-weight:600;color:#1a4b8c;background:#eef4ff;width:170px;border-bottom:1px solid #e2e8f0;">${icon} ${label}</td><td style="padding:7px 14px;border-bottom:1px solid #e2e8f0;color:${color||'#1e293b'};font-weight:${color?'600':'400'};">${value}</td></tr>`:'';
+  const estadoCor=d.estadoGeral==='Gravíssimo'||d.estadoGeral==='Grave'?'#b91c1c':d.estadoGeral==='Regular'?'#b45309':'#0d7a6e';
+  const evolCor=d.evolucao==='Piorando'?'#b91c1c':d.evolucao==='Melhorando'?'#0d7a6e':'#1a4b8c';
+  const html=`<div style="max-width:720px;margin:0 auto;">
+    <div style="background:linear-gradient(135deg,#0a1628,#1a4b8c);color:#fff;padding:20px 24px;border-radius:10px 10px 0 0;display:flex;justify-content:space-between;align-items:center;">
+      <div><div style="font-size:18px;font-weight:700;">🏥 BOLETIM MÉDICO — UTI</div><div style="font-size:12px;opacity:.75;margin-top:3px;">Hospital Ortopédico de Ceres · Ceres, Goiás</div></div>
+      <div style="text-align:right;font-size:11px;opacity:.7;"><div>Emissão:</div><div>${agora}</div></div>
+    </div>
+    <div style="background:#dbeafe;border:1px solid #93c5fd;padding:14px 20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+      <div><div style="font-size:16px;font-weight:700;color:#0a1628;">${p.name.toUpperCase()}</div>
+      <div style="font-size:12px;color:#475569;margin-top:4px;">${idade?`DN: ${p.birth?new Date(p.birth+'T12:00').toLocaleDateString('pt-BR'):''} (${idade})`:''}${p.bed?` · 🛏️ Leito ${p.bed}`:''}${p.admission?` · 📅 Internação: ${formatDateShort(p.admission)}`:''}</div></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        ${d.estadoGeral?`<span style="background:${estadoCor};color:#fff;padding:4px 14px;border-radius:20px;font-size:12px;font-weight:700;">${d.estadoGeral.toUpperCase()}</span>`:''}
+        ${d.evolucao?`<span style="background:${evolCor};color:#fff;padding:4px 14px;border-radius:20px;font-size:12px;font-weight:700;">${d.evolucao.toUpperCase()}</span>`:''}
+      </div>
+    </div>
+    <table style="width:100%;border-collapse:collapse;border:1px solid #e2e8f0;">
+      <thead><tr><th colspan="2" style="background:#0a1628;color:#fff;padding:9px 12px;text-align:left;font-size:12px;">📊 AVALIAÇÃO CLÍNICA</th></tr></thead>
+      <tbody>
+        ${row('🧠','Consciência',d.nivelConsciencia,['Comatoso','Sedado'].includes(d.nivelConsciencia)?'#b91c1c':['Confuso','Sonolento'].includes(d.nivelConsciencia)?'#b45309':null)}
+        ${row('💓','Pressão Arterial',d.pressaoArterial,['Alta','Baixa'].includes(d.pressaoArterial)?'#b91c1c':null)}
+        ${row('🌡️','Febre',d.febre,d.febre==='Sim'?'#b91c1c':null)}
+        ${row('🫁','Ventilação',d.ventilacao)}${row('🍽️','Alimentação',d.alimentacao)}
+        ${row('🔬','Hemodiálise',d.hemodialise,d.hemodialise==='Sim'?'#b45309':null)}
+      </tbody>
+    </table>
+    ${d.vObs?`<table style="width:100%;border-collapse:collapse;border:1px solid #e2e8f0;border-top:none;"><thead><tr><th style="background:#0a1628;color:#fff;padding:9px 12px;text-align:left;font-size:12px;">📝 OBSERVAÇÕES</th></tr></thead><tbody><tr><td style="padding:12px 14px;white-space:pre-wrap;">${d.vObs}</td></tr></tbody></table>`:''}
+    <div style="border:1px solid #e2e8f0;border-top:none;padding:16px 20px;display:flex;justify-content:space-between;align-items:flex-end;background:#f8fafc;">
+      <div><div style="font-weight:700;font-size:14px;color:#0a1628;">${d.sigName||'Médico Responsável'}</div>
+      ${d.sigCRM?`<div style="font-size:12px;color:#64748b;margin-top:2px;">${d.sigCRM}</div>`:''}
+      <div style="margin-top:18px;border-top:1.5px solid #94a3b8;padding-top:4px;width:200px;font-size:11px;color:#94a3b8;text-align:center;">Assinatura</div></div>
+      <div style="text-align:right;font-size:11px;color:#94a3b8;">
+        <div>Data: ${new Date().toLocaleDateString('pt-BR')}</div>
+        <div>Hora: ${new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}</div>
+        <div style="margin-top:6px;font-style:italic;">Documento confidencial</div>
+      </div>
+    </div>
+    <div style="background:#0a1628;color:rgba(255,255,255,.6);text-align:center;font-size:10px;padding:8px;border-radius:0 0 10px 10px;">Hospital Ortopédico de Ceres — Boletim Médico UTI — DOCUMENTO CONFIDENCIAL</div>
+  </div>`;
+  const area=document.getElementById('printArea');
+  area.innerHTML=html;area.style.display='block';window.print();area.style.display='none';area.innerHTML='';
+};
+
+// ── PDF
+window.generatePDF=function(){
+  if(!currentPatientId){showToast('Selecione um paciente.','error');return;}
+  const p=patients.find(x=>x.id===currentPatientId);if(!p||!p.name){showToast('Informe o nome.','error');return;}
+  saveBulletin();const d=readForm();
+  const{jsPDF}=window.jspdf;
+  const doc=new jsPDF({unit:'mm',format:'a4',orientation:'portrait'});
+  const PW=210,PH=297,ML=16,MR=16,CW=PW-ML-MR;let y=0;
+  const NAVY=[10,22,40],BLUE=[26,75,140],SKY=[59,130,216],WHITE=[255,255,255],LGRAY=[241,245,249],GRAY=[100,116,139],GREEN=[13,122,110],RED=[185,28,28],AMBER=[180,83,9];
+  const sf=(s,z)=>{doc.setFont('helvetica',s);doc.setFontSize(z);};
+  const ct=(r,g,b)=>doc.setTextColor(r,g,b);const cf=(r,g,b)=>doc.setFillColor(r,g,b);const cd=(r,g,b)=>doc.setDrawColor(r,g,b);
+  const np=()=>{doc.addPage();y=18;drawH();};const chk=n=>{if(y>PH-n)np();};
+  function drawH(){cf(...NAVY);doc.rect(0,0,PW,24,'F');cf(26,60,120);doc.rect(0,17,PW,7,'F');ct(...WHITE);sf('bold',15);doc.text('BOLETIM MÉDICO — UTI',ML,10);sf('normal',7.5);doc.text('Hospital Ortopédico de Ceres · Ceres, Goiás',ML,16);doc.text('Emissão: '+new Date().toLocaleString('pt-BR'),PW-MR,16,{align:'right'});sf('bold',7.5);ct(...SKY);doc.text('DOCUMENTO CONFIDENCIAL',PW-MR,9,{align:'right'});y=30;}
+  drawH();
+  cf(...LGRAY);doc.rect(ML,y,CW,28,'F');cd(...SKY);doc.setLineWidth(0.4);doc.rect(ML,y,CW,28,'D');
+  sf('bold',13);ct(...NAVY);doc.text((p.name||'').toUpperCase(),ML+4,y+9);
+  sf('normal',8.5);ct(...GRAY);
+  const calcAge=b=>{if(!b)return'';return`(${Math.floor((Date.now()-new Date(b).getTime())/3.154e10)} anos)`;};
+  const meta=[p.birth?`DN: ${formatDateShort(p.birth)} ${calcAge(p.birth)}`:null,p.bed?`Leito: ${p.bed}`:null,p.admission?`Internação: ${formatDateShort(p.admission)}`:null].filter(Boolean).join('   ·   ');
+  doc.text(meta,ML+4,y+16);
+  if(d.estadoGeral){const bg=d.estadoGeral==='Gravíssimo'?RED:d.estadoGeral==='Grave'?[160,40,40]:d.estadoGeral==='Regular'?AMBER:GREEN;cf(...bg);doc.rect(ML+4,y+19,40,6.5,'F');ct(...WHITE);sf('bold',7.5);doc.text(d.estadoGeral.toUpperCase(),ML+24,y+23.5,{align:'center'});}
+  if(d.evolucao){const bg2=d.evolucao==='Piorando'?RED:d.evolucao==='Melhorando'?GREEN:BLUE;cf(...bg2);doc.rect(ML+48,y+19,34,6.5,'F');ct(...WHITE);sf('bold',7.5);doc.text(d.evolucao.toUpperCase(),ML+65,y+23.5,{align:'center'});}
+  y+=34;
+  function sec(t){chk(16);y+=3;cf(...NAVY);doc.rect(ML,y,CW,7,'F');ct(...WHITE);sf('bold',8.5);doc.text(t,ML+3,y+5);y+=10;ct(30,30,30);}
+  function row(l,v,c){if(!v)return;chk(12);const lw=50;cf(230,240,255);doc.rect(ML,y-3.5,lw,7,'F');sf('bold',8);ct(...BLUE);doc.text(l,ML+2,y+0.5);sf('normal',9);const vc=c==='red'?RED:c==='amber'?AMBER:c==='green'?GREEN:[30,30,30];ct(...vc);const ls=doc.splitTextToSize(v,CW-lw-6);doc.text(ls,ML+lw+4,y+0.5);y+=Math.max(ls.length*5.5,8);}
+  sec('AVALIAÇÃO CLÍNICA');
+  row('Consciência',d.nivelConsciencia,['Comatoso','Sedado'].includes(d.nivelConsciencia)?'red':['Confuso','Sonolento'].includes(d.nivelConsciencia)?'amber':null);
+  row('Pressão Arterial',d.pressaoArterial,['Alta','Baixa'].includes(d.pressaoArterial)?'red':null);
+  row('Febre',d.febre,d.febre==='Sim'?'red':null);
+  row('Ventilação',d.ventilacao,null);row('Alimentação',d.alimentacao,null);
+  row('Hemodiálise',d.hemodialise,d.hemodialise==='Sim'?'amber':null);
+  if(d.vObs&&d.vObs.trim()){sec('OBSERVAÇÕES');chk(14);sf('normal',9);ct(30,30,30);const ls=doc.splitTextToSize(d.vObs,CW-4);doc.text(ls,ML+2,y);y+=ls.length*5.5+4;}
+  chk(32);y+=6;cd(...LGRAY);doc.setLineWidth(0.3);doc.line(ML,y,PW-MR,y);y+=8;
+  cf(...LGRAY);doc.rect(ML,y,CW,24,'F');
+  sf('bold',11);ct(...NAVY);doc.text(d.sigName||'Médico Responsável',ML+4,y+9);
+  sf('normal',8.5);ct(...GRAY);if(d.sigCRM)doc.text(d.sigCRM,ML+4,y+16);
+  doc.text('Data: '+new Date().toLocaleDateString('pt-BR'),PW-MR-60,y+9);
+  doc.text('Hora: '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}),PW-MR-60,y+16);
+  y+=30;
+  const total=doc.internal.getNumberOfPages();
+  for(let i=1;i<=total;i++){doc.setPage(i);cf(...NAVY);doc.rect(0,PH-10,PW,10,'F');ct(180,200,230);sf('normal',7);doc.text('Hospital Ortopédico de Ceres — Boletim Médico UTI — DOCUMENTO CONFIDENCIAL',ML,PH-3.5);doc.text(`Página ${i} de ${total}`,PW-MR,PH-3.5,{align:'right'});}
+  doc.save(`Boletim_${(p.name||'paciente').replace(/\s+/g,'_')}_${today()}.pdf`);
+  showToast('📄 PDF gerado com sucesso!','success');
+};
+</script>
+</body>
+</html>
